@@ -103,6 +103,22 @@ describe("Store Manager", () => {
     expect(subscription).toHaveBeenCalledWith({ init: true, value: "test" }, { type: Action.Update, payload: "test" });
   });
 
+  test("Matching interceptors run without notifying subscribers when the state reference stays the same", () => {
+    const state: State = { init: false };
+    const store = createStore<State, Definitions>(() => state, state);
+    const subscription = jest.fn();
+    const interceptor = jest.fn(() => state);
+
+    store.subscribe(subscription, [Action.Initialise]);
+    store.intercept(interceptor, [Action.Initialise]);
+    expect(subscription).not.toHaveBeenCalled();
+
+    store.dispatch(Action.Initialise, true);
+
+    expect(interceptor).toHaveBeenCalledWith(state, state, { type: Action.Initialise, payload: true });
+    expect(subscription).not.toHaveBeenCalled();
+  });
+
   test("Interceptors are able to change the state value", () => {
     const subscription = jest.fn();
     const interceptor = jest.fn<

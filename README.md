@@ -2,9 +2,22 @@
 A simple state manager that can store data via a reducer function.
 
 ### Install
-`yarn add @mcastiello/simple-store`
+`pnpm add @mcastiello/simple-store`
 
 `npm install @mcastiello/simple-store`
+
+## Development
+
+Use Node.js 24 and the pnpm version pinned in `package.json`.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm quality:check
+pnpm test
+pnpm build
+```
+
+Run `pnpm quality:fix` to apply ESLint formatting and fixes.
 
 ## Create a store
 In order to create a store, you will need to provide a reducer function to allow the users to modify the state.
