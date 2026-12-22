@@ -22,7 +22,6 @@ export type PayloadOf<
 export type ActionParameters<
   Definitions extends ActionsDefinitions<keyof Definitions>,
   ActionType extends keyof Definitions,
-> =
-  PayloadOf<Definitions, ActionType> extends undefined
-    ? [ActionType]
-    : [ActionType, PayloadOf<Definitions, ActionType>];
+> = PayloadOf<Definitions, ActionType> extends undefined
+  ? [ActionType]
+  : [ActionType, PayloadOf<Definitions, ActionType>];
